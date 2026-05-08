@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LuxeLock — Luxury Protection for Your Hair</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:        #F7F4F9;
+  --white:     #FFFFFF;
+  --soft:      #EEE9F5;
+  --misty:     #E0D8EE;
+  --lavender:  #C5B8E0;
+  --violet:    #9B82CC;
+  --deep:      #6B50A8;
+  --accent:    #D4A5C9;
+  --blush:     #F2E0ED;
+  --rose-soft: #E8BDD6;
+  --text:      #2D2340;
+  --mid:       #6B5E82;
+  --light-txt: #9B8FB0;
+  --border:    #DDD5EC;
+  --gold:      #C9A87A;
+  --mint:      #A8D4C2;
+  --danger:    #C87E8A;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Jost',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;}
+
+/* ── PROMO BAR ── */
+.promo-bar{background:linear-gradient(90deg,var(--deep) 0%,var(--violet) 60%,var(--accent) 100%);color:#fff;text-align:center;padding:0.6rem 1rem;font-size:0.78rem;letter-spacing:0.14em;text-transform:uppercase;position:relative;z-index:1100;}
+.promo-bar span{color:#FFE8F6;font-weight:500;}
+
+/* ── NAV ── */
+nav{position:fixed;top:36px;left:0;right:0;z-index:1000;background:rgba(247,244,249,0.92);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--border);padding:0 5%;}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:68px;}
+.logo{font-family:'Playfair Display',serif;font-size:1.75rem;font-weight:400;letter-spacing:0.08em;color:var(--text);text-decoration:none;display:flex;align-items:baseline;gap:0.08em;}
+.logo .accent{color:var(--violet);}
+.nav-links{display:flex;gap:2.2rem;list-style:none;align-items:center;}
+.nav-links a{text-decoration:none;color:var(--mid);font-size:0.78rem;letter-spacing:0.1em;text-transform:uppercase;font-weight:500;transition:color 0.2s;position:relative;}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;right:0;height:1.5px;background:var(--violet);transform:scaleX(0);transition:transform 0.25s;}
+.nav-links a:hover{color:var(--deep);}
+.nav-links a:hover::after{transform:scaleX(1);}
+.nav-cta{background:var(--deep)!important;color:#fff!important;padding:0.5rem 1.4rem;border-radius:40px!important;font-size:0.75rem!important;}
+.nav-cta:hover{background:var(--violet)!important;}
+.nav-cta::after{display:none!important;}
+
+/* ── PAGE TABS ── */
+.page-nav{display:flex;background:var(--white);border-bottom:1px solid var(--border);position:sticky;top:104px;z-index:900;overflow-x:auto;padding:0 5%;gap:0;}
+.page-tab{padding:0.9rem 1.5rem;color:var(--light-txt);font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;text-decoration:none;border-bottom:2px solid transparent;transition:all 0.2s;white-space:nowrap;font-weight:500;}
+.page-tab:hover,.page-tab.active{color:var(--deep);border-bottom-color:var(--violet);}
+
+/* ── SECTIONS ── */
+section{padding:110px 5%;}
+.section-label{font-size:0.7rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--violet);margin-bottom:0.8rem;display:block;font-weight:600;}
+h1,h2,h3{font-family:'Playfair Display',serif;font-weight:400;}
+h2{font-size:clamp(2rem,4vw,3rem);line-height:1.15;color:var(--text);}
+h3{font-size:1.45rem;}
+
+/* ── HERO ── */
+#home{min-height:100vh;display:flex;flex-direction:column;justify-content:center;position:relative;padding-top:104px;overflow:hidden;background:linear-gradient(135deg,#F0EAF8 0%,#E8DEFF 40%,#F9E8F4 100%);}
+.hero-orb1{position:absolute;top:-10%;right:-5%;width:600px;height:600px;background:radial-gradient(circle,rgba(197,184,224,0.5) 0%,transparent 70%);pointer-events:none;}
+.hero-orb2{position:absolute;bottom:-15%;left:-10%;width:700px;height:700px;background:radial-gradient(circle,rgba(212,165,201,0.35) 0%,transparent 70%);pointer-events:none;}
+.hero-dots{position:absolute;inset:0;background-image:radial-gradient(var(--lavender) 1px,transparent 1px);background-size:32px 32px;opacity:0.18;pointer-events:none;}
+.hero-content{position:relative;z-index:2;max-width:820px;}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:0.5rem;background:rgba(255,255,255,0.7);border:1px solid var(--border);color:var(--violet);font-size:0.7rem;letter-spacing:0.22em;text-transform:uppercase;padding:0.4rem 1.2rem;border-radius:40px;margin-bottom:2rem;backdrop-filter:blur(8px);}
+.hero-eyebrow::before{content:'✦';font-size:0.6rem;}
+.hero-content h1{font-size:clamp(3rem,7vw,5.5rem);color:var(--text);line-height:1.05;margin-bottom:1.2rem;font-weight:300;}
+.hero-content h1 em{font-style:italic;color:var(--violet);}
+.hero-sub{color:var(--mid);font-size:1rem;margin-bottom:1.5rem;max-width:480px;line-height:1.75;}
+.hero-problem{color:var(--violet);font-family:'Playfair Display',serif;font-size:1.05rem;font-style:italic;margin-bottom:2.5rem;letter-spacing:0.02em;opacity:0.9;}
+.btn-group{display:flex;gap:1rem;flex-wrap:wrap;}
+.btn{padding:0.9rem 2rem;font-size:0.78rem;letter-spacing:0.12em;text-transform:uppercase;text-decoration:none;border:none;cursor:pointer;transition:all 0.25s;font-family:'Jost',sans-serif;font-weight:500;border-radius:40px;display:inline-block;text-align:center;}
+.btn-primary{background:var(--deep);color:#fff;}
+.btn-primary:hover{background:var(--violet);transform:translateY(-2px);box-shadow:0 8px 24px rgba(107,80,168,0.3);}
+.btn-outline{background:transparent;color:var(--deep);border:1.5px solid var(--lavender);}
+.btn-outline:hover{background:var(--soft);border-color:var(--violet);}
+.hero-values{position:absolute;bottom:0;left:0;right:0;background:rgba(255,255,255,0.75);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);display:flex;z-index:2;border-top:1px solid var(--border);}
+.hero-val{flex:1;padding:1.6rem 2rem;border-right:1px solid var(--border);text-align:center;}
+.hero-val:last-child{border-right:none;}
+.val-icon{font-size:1.4rem;margin-bottom:0.4rem;}
+.val-title{color:var(--text);font-family:'Playfair Display',serif;font-size:1rem;margin-bottom:0.2rem;}
+.val-sub{color:var(--light-txt);font-size:0.73rem;letter-spacing:0.05em;}
+
+/* ── SHOP ── */
+#shop{background:var(--white);}
+.filter-bar{display:flex;gap:1.5rem;flex-wrap:wrap;margin-bottom:3rem;padding:1.2rem 1.5rem;background:var(--bg);border:1px solid var(--border);border-radius:12px;align-items:flex-end;}
+.filter-group label{font-size:0.68rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--light-txt);display:block;margin-bottom:0.4rem;font-weight:600;}
+.filter-group select{border:1.5px solid var(--border);background:var(--white);padding:0.55rem 1rem;font-size:0.82rem;color:var(--text);font-family:'Jost',sans-serif;cursor:pointer;min-width:140px;border-radius:8px;outline:none;transition:border-color 0.2s;}
+.filter-group select:focus{border-color:var(--violet);}
+.product-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:2rem;}
+.product-card{cursor:pointer;transition:transform 0.3s;}
+.product-card:hover{transform:translateY(-6px);}
+.product-img{aspect-ratio:3/4;background:var(--soft);overflow:hidden;position:relative;margin-bottom:1rem;border-radius:16px;}
+.product-img img{width:100%;height:100%;object-fit:cover;transition:transform 0.5s;}
+.product-card:hover .product-img img{transform:scale(1.06);}
+.product-badge{position:absolute;top:1rem;left:1rem;background:var(--violet);color:#fff;font-size:0.64rem;letter-spacing:0.1em;text-transform:uppercase;padding:0.3rem 0.8rem;border-radius:40px;}
+.product-info{padding:0 0.3rem;}
+.product-name{font-family:'Playfair Display',serif;font-size:1.1rem;margin-bottom:0.2rem;color:var(--text);}
+.product-mat{font-size:0.71rem;color:var(--light-txt);letter-spacing:0.06em;text-transform:uppercase;margin-bottom:0.7rem;}
+.product-footer{display:flex;align-items:center;justify-content:space-between;}
+.price{font-size:1rem;font-weight:600;color:var(--deep);}
+.quick-add{background:var(--deep);color:#fff;border:none;padding:0.45rem 1.1rem;font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;transition:all 0.2s;font-family:'Jost',sans-serif;border-radius:40px;}
+.quick-add:hover{background:var(--violet);}
+
+/* ── PRODUCT DETAIL ── */
+#product{background:var(--bg);}
+.product-detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start;}
+.gallery-main{aspect-ratio:3/4;background:var(--soft);overflow:hidden;margin-bottom:1rem;border-radius:20px;}
+.gallery-main img{width:100%;height:100%;object-fit:cover;}
+.gallery-thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:0.5rem;}
+.thumb{aspect-ratio:1;background:var(--soft);overflow:hidden;cursor:pointer;opacity:0.55;transition:opacity 0.2s;border-radius:10px;}
+.thumb.active,.thumb:first-child{opacity:1;outline:2px solid var(--violet);}
+.thumb img{width:100%;height:100%;object-fit:cover;}
+.product-detail-info{padding-top:1rem;}
+.detail-price{font-size:1.7rem;color:var(--deep);font-family:'Playfair Display',serif;margin-bottom:1.5rem;}
+.why-it-works{background:linear-gradient(135deg,var(--deep),var(--violet));color:#fff;padding:2rem;margin:2rem 0;border-radius:14px;}
+.why-it-works h4{font-family:'Playfair Display',serif;font-size:1.2rem;color:rgba(255,255,255,0.9);margin-bottom:0.7rem;}
+.why-it-works p{font-size:0.87rem;line-height:1.85;color:rgba(255,255,255,0.8);}
+.material-specs{border:1.5px solid var(--border);padding:1.5rem;margin-bottom:1.5rem;border-radius:12px;background:var(--white);}
+.material-specs h4{font-size:0.68rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--violet);margin-bottom:1rem;font-weight:600;}
+.spec-row{display:flex;justify-content:space-between;padding:0.55rem 0;border-bottom:1px solid var(--border);font-size:0.85rem;}
+.spec-row:last-child{border-bottom:none;}
+.spec-key{color:var(--light-txt);}
+.bundle-upsell{background:linear-gradient(135deg,var(--blush),var(--rose-soft));padding:2rem;border-radius:14px;margin-top:2rem;}
+.bundle-upsell h4{font-family:'Playfair Display',serif;font-size:1.3rem;margin-bottom:0.5rem;color:var(--text);}
+.bundle-upsell p{font-size:0.85rem;color:var(--mid);margin-bottom:1rem;}
+
+/* ── HAIR HEALTH ── */
+#hairhealth{background:linear-gradient(135deg,#2D2340 0%,#4A3570 100%);color:#fff;}
+#hairhealth h2{color:#fff;}
+#hairhealth .section-label{color:var(--lavender);}
+.infographic{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin:3rem 0;}
+.infographic-card{text-align:center;padding:2.5rem 1.5rem;border:1px solid rgba(255,255,255,0.1);border-radius:16px;background:rgba(255,255,255,0.04);backdrop-filter:blur(8px);transition:transform 0.3s,background 0.3s;}
+.infographic-card:hover{transform:translateY(-4px);background:rgba(255,255,255,0.08);}
+.infographic-card .icon-lg{font-size:2.5rem;margin-bottom:1rem;}
+.infographic-card h4{font-family:'Playfair Display',serif;font-size:1.25rem;color:var(--lavender);margin-bottom:0.7rem;}
+.infographic-card p{font-size:0.83rem;color:rgba(255,255,255,0.65);line-height:1.75;}
+.comparison-table{width:100%;border-collapse:collapse;margin:3rem 0;}
+.comparison-table th{background:rgba(255,255,255,0.06);padding:1rem 1.5rem;text-align:left;font-size:0.7rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--lavender);border-bottom:1px solid rgba(255,255,255,0.1);font-weight:600;}
+.comparison-table td{padding:0.85rem 1.5rem;border-bottom:1px solid rgba(255,255,255,0.06);font-size:0.85rem;color:rgba(255,255,255,0.75);}
+.comparison-table .good{color:#A8D4C2;}
+.comparison-table .bad{color:#E8A0AA;}
+.solution-block{display:grid;grid-template-columns:1fr 1fr;gap:3rem;margin-top:3rem;align-items:center;}
+.solution-text p{font-size:0.92rem;line-height:1.9;color:rgba(255,255,255,0.72);margin-bottom:1rem;}
+.solution-visual{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.12);padding:3rem;text-align:center;border-radius:20px;}
+.solution-visual .big-stat{font-family:'Playfair Display',serif;font-size:5.5rem;color:var(--lavender);line-height:1;}
+.solution-visual .big-label{color:rgba(255,255,255,0.55);font-size:0.82rem;letter-spacing:0.1em;text-transform:uppercase;margin-top:0.5rem;}
+#hairhealth .btn-primary{background:var(--lavender);color:var(--text);}
+#hairhealth .btn-primary:hover{background:#fff;}
+
+/* ── STYLE ── */
+#style{background:var(--white);}
+.tutorials-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin:3rem 0;}
+.tutorial-card{position:relative;cursor:pointer;}
+.tutorial-vid{aspect-ratio:9/16;background:var(--soft);overflow:hidden;position:relative;border-radius:16px;}
+.tutorial-vid img{width:100%;height:100%;object-fit:cover;transition:transform 0.5s;}
+.tutorial-card:hover .tutorial-vid img{transform:scale(1.05);}
+.play-btn{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(45,35,64,0.2);}
+.play-icon{width:52px;height:52px;background:rgba(255,255,255,0.92);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.2rem;color:var(--deep);transition:transform 0.2s;}
+.tutorial-card:hover .play-icon{transform:scale(1.1);}
+.tutorial-info{padding:1rem 0;}
+.tutorial-info h4{font-family:'Playfair Display',serif;font-size:1.08rem;margin-bottom:0.2rem;color:var(--text);}
+.tutorial-info p{font-size:0.78rem;color:var(--light-txt);}
+.wild-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:2rem;}
+.wild-card{aspect-ratio:1;background:var(--soft);overflow:hidden;position:relative;border-radius:14px;cursor:pointer;}
+.wild-card img{width:100%;height:100%;object-fit:cover;transition:transform 0.5s;}
+.wild-card:hover img{transform:scale(1.08);}
+.wild-overlay{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(45,35,64,0.65));padding:1rem;color:#fff;font-size:0.74rem;letter-spacing:0.08em;text-transform:uppercase;}
+
+/* ── BUNDLES ── */
+#bundles{background:var(--bg);}
+.bundles-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-top:3rem;}
+.bundle-card{background:var(--white);border:1.5px solid var(--border);padding:2.5rem;position:relative;transition:all 0.3s;border-radius:20px;}
+.bundle-card:hover{border-color:var(--violet);transform:translateY(-5px);box-shadow:0 20px 60px rgba(107,80,168,0.1);}
+.bundle-card.featured{background:linear-gradient(135deg,var(--deep),#4A3570);border-color:var(--deep);}
+.bundle-card.featured h3{color:#fff;}
+.bundle-card.featured p{color:rgba(255,255,255,0.68);}
+.bundle-label{font-size:0.66rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--violet);margin-bottom:0.8rem;font-weight:600;}
+.bundle-card.featured .bundle-label{color:var(--lavender);}
+.bundle-card h3{font-size:1.35rem;margin-bottom:0.5rem;color:var(--text);}
+.bundle-items{list-style:none;margin:1.2rem 0;padding:0;}
+.bundle-items li{font-size:0.82rem;color:var(--mid);padding:0.4rem 0;border-bottom:1px solid var(--border);display:flex;gap:0.5rem;align-items:flex-start;}
+.bundle-card.featured .bundle-items li{border-color:rgba(255,255,255,0.1);color:rgba(255,255,255,0.6);}
+.bundle-items li::before{content:'✦';color:var(--violet);font-size:0.6rem;margin-top:0.2rem;flex-shrink:0;}
+.bundle-card.featured .bundle-items li::before{color:var(--lavender);}
+.bundle-pricing{display:flex;align-items:baseline;gap:0.8rem;margin:1.5rem 0;flex-wrap:wrap;}
+.bundle-price-new{font-family:'Playfair Display',serif;font-size:2rem;color:var(--deep);}
+.bundle-card.featured .bundle-price-new{color:var(--lavender);}
+.bundle-price-old{font-size:0.9rem;color:var(--light-txt);text-decoration:line-through;}
+.bundle-save{background:var(--accent);color:var(--text);font-size:0.63rem;padding:0.2rem 0.6rem;letter-spacing:0.08em;text-transform:uppercase;border-radius:40px;font-weight:600;}
+
+/* ── REVIEWS ── */
+#reviews{background:var(--white);}
+.reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin:3rem 0;}
+.review-card{border:1.5px solid var(--border);padding:2rem;border-radius:16px;transition:box-shadow 0.3s,transform 0.3s;background:var(--bg);}
+.review-card:hover{box-shadow:0 12px 40px rgba(107,80,168,0.1);transform:translateY(-3px);}
+.stars{color:var(--violet);font-size:1rem;margin-bottom:1rem;letter-spacing:0.1em;}
+.review-text{font-family:'Playfair Display',serif;font-style:italic;font-size:1rem;line-height:1.75;margin-bottom:1.2rem;color:var(--text);}
+.reviewer{display:flex;align-items:center;gap:0.8rem;}
+.reviewer-avatar{width:40px;height:40px;border-radius:50%;background:var(--soft);overflow:hidden;flex-shrink:0;}
+.reviewer-avatar img{width:100%;height:100%;object-fit:cover;}
+.reviewer-name{font-size:0.82rem;font-weight:600;color:var(--text);}
+.reviewer-tag{font-size:0.71rem;color:var(--light-txt);}
+.verified{font-size:0.63rem;color:var(--mint);letter-spacing:0.08em;text-transform:uppercase;font-weight:600;}
+.ugc-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:0.5rem;margin:2rem 0;}
+.ugc-item{aspect-ratio:1;background:var(--soft);overflow:hidden;border-radius:10px;}
+.ugc-item img{width:100%;height:100%;object-fit:cover;transition:transform 0.4s;}
+.ugc-item:hover img{transform:scale(1.1);}
+.journey-block{background:var(--soft);padding:3rem;margin-top:3rem;display:grid;grid-template-columns:auto 1fr;gap:3rem;align-items:center;border-radius:20px;border:1.5px solid var(--border);}
+.journey-avatar{width:100px;height:100px;border-radius:50%;background:var(--misty);overflow:hidden;flex-shrink:0;}
+.journey-avatar img{width:100%;height:100%;object-fit:cover;}
+.journey-quote{font-family:'Playfair Display',serif;font-size:1.15rem;font-style:italic;line-height:1.75;margin-bottom:0.8rem;color:var(--text);}
+.journey-author{font-size:0.8rem;color:var(--light-txt);}
+
+/* ── FAQ ── */
+#faq{background:var(--bg);}
+.faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;}
+.faq-item{border-bottom:1px solid var(--border);padding:1.4rem 0;}
+.faq-q{font-family:'Playfair Display',serif;font-size:1.08rem;cursor:pointer;display:flex;justify-content:space-between;align-items:center;color:var(--text);user-select:none;}
+.faq-toggle{width:26px;height:26px;border-radius:50%;background:var(--soft);border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:1.1rem;color:var(--violet);flex-shrink:0;transition:all 0.2s;}
+.faq-item.open .faq-toggle{background:var(--violet);color:#fff;border-color:var(--violet);}
+.faq-a{font-size:0.85rem;line-height:1.85;color:var(--mid);margin-top:1rem;display:none;}
+.faq-item.open .faq-a{display:block;}
+.sustainability-block{background:linear-gradient(135deg,var(--deep),#4A3570);color:#fff;padding:3rem;margin:3rem 0;border-radius:20px;}
+.sustainability-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-top:2rem;}
+.sus-item{text-align:center;padding:1.5rem;background:rgba(255,255,255,0.06);border-radius:14px;}
+.sus-icon{font-size:2rem;margin-bottom:0.7rem;}
+.sus-title{font-family:'Playfair Display',serif;font-size:1.05rem;color:var(--lavender);margin-bottom:0.4rem;}
+.sus-text{font-size:0.79rem;color:rgba(255,255,255,0.6);line-height:1.7;}
+.contact-form{background:var(--white);border:1.5px solid var(--border);padding:2.5rem;margin-top:2rem;border-radius:16px;}
+.contact-form h3{font-size:1.3rem;margin-bottom:1.5rem;color:var(--text);}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem;}
+.form-group{display:flex;flex-direction:column;gap:0.4rem;margin-bottom:1rem;}
+.form-group label{font-size:0.7rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--light-txt);font-weight:600;}
+.form-group input,.form-group textarea,.form-group select{border:1.5px solid var(--border);padding:0.75rem 1rem;font-family:'Jost',sans-serif;font-size:0.88rem;color:var(--text);background:var(--bg);outline:none;transition:border-color 0.2s;border-radius:8px;}
+.form-group input:focus,.form-group textarea:focus,.form-group select:focus{border-color:var(--violet);}
+.form-group textarea{height:120px;resize:vertical;}
+.shipping-box{border:1.5px solid var(--border);padding:2rem;margin-bottom:1.5rem;border-radius:12px;background:var(--white);}
+.shipping-box h4{font-family:'Playfair Display',serif;font-size:1.1rem;margin-bottom:1rem;color:var(--violet);}
+
+/* ── FOOTER ── */
+footer{background:var(--text);color:rgba(255,255,255,0.85);padding:5rem 5% 2rem;}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:3rem;}
+.footer-brand .logo{color:#fff;}
+.footer-brand .logo .accent{color:var(--lavender);}
+.footer-brand p{font-size:0.82rem;color:rgba(255,255,255,0.45);line-height:1.85;margin-top:1rem;max-width:260px;}
+.footer-col h5{font-size:0.66rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--lavender);margin-bottom:1.2rem;font-weight:600;}
+.footer-col ul{list-style:none;}
+.footer-col ul li{margin-bottom:0.6rem;}
+.footer-col ul li a{color:rgba(255,255,255,0.5);text-decoration:none;font-size:0.82rem;transition:color 0.2s;}
+.footer-col ul li a:hover{color:var(--lavender);}
+.footer-bottom{border-top:1px solid rgba(255,255,255,0.08);padding-top:2rem;display:flex;justify-content:space-between;align-items:center;font-size:0.74rem;color:rgba(255,255,255,0.3);}
+.footer-bottom a{color:rgba(255,255,255,0.3);text-decoration:none;transition:color 0.2s;}
+.footer-bottom a:hover{color:var(--lavender);}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px);}to{opacity:1;transform:translateY(0);}}
+@keyframes shimmer{0%{background-position:-200% center;}100%{background-position:200% center;}}
+.fade-up{animation:fadeUp 0.75s ease forwards;}
+.fade-up-d1{animation-delay:0.1s;opacity:0;}
+.fade-up-d2{animation-delay:0.25s;opacity:0;}
+.fade-up-d3{animation-delay:0.4s;opacity:0;}
+.fade-up-d4{animation-delay:0.55s;opacity:0;}
+
+/* ── TOAST NOTIFICATION ── */
+.toast{position:fixed;bottom:2rem;right:2rem;background:var(--deep);color:#fff;padding:0.8rem 1.5rem;border-radius:40px;font-size:0.82rem;letter-spacing:0.06em;z-index:9999;transform:translateY(100px);opacity:0;transition:all 0.35s;pointer-events:none;}
+.toast.show{transform:translateY(0);opacity:1;}
+
+/* ── MODAL ── */
+.modal-overlay{position:fixed;inset:0;background:rgba(45,35,64,0.5);backdrop-filter:blur(6px);z-index:2000;display:none;align-items:center;justify-content:center;padding:2rem;}
+.modal-overlay.open{display:flex;}
+.modal{background:var(--white);border-radius:20px;max-width:480px;width:100%;padding:2.5rem;position:relative;animation:fadeUp 0.35s ease;}
+.modal-close{position:absolute;top:1.2rem;right:1.2rem;background:var(--soft);border:none;cursor:pointer;width:32px;height:32px;border-radius:50%;font-size:1.2rem;color:var(--mid);display:flex;align-items:center;justify-content:center;transition:background 0.2s;}
+.modal-close:hover{background:var(--misty);}
+.modal h3{font-family:'Playfair Display',serif;font-size:1.5rem;margin-bottom:0.5rem;color:var(--text);}
+.modal p{font-size:0.85rem;color:var(--mid);margin-bottom:1.5rem;line-height:1.7;}
+.size-btns{display:flex;gap:0.6rem;flex-wrap:wrap;margin-bottom:1.5rem;}
+.size-btn{padding:0.45rem 1rem;border:1.5px solid var(--border);background:var(--bg);border-radius:8px;font-size:0.78rem;cursor:pointer;font-family:'Jost',sans-serif;transition:all 0.2s;color:var(--text);}
+.size-btn.active,.size-btn:hover{border-color:var(--violet);background:var(--soft);color:var(--deep);}
+
+/* ── BUNDLE VALUE BAR ── */
+.bundle-value-bar{background:linear-gradient(135deg,var(--deep),var(--violet));padding:2rem 3rem;margin-top:3rem;border-radius:16px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;}
+.bundle-value-bar .val-text{font-family:'Playfair Display',serif;font-size:1.2rem;color:rgba(255,255,255,0.9);}
+.bundle-value-bar p{font-size:0.82rem;color:rgba(255,255,255,0.65);margin-top:0.3rem;max-width:440px;}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  .nav-links{display:none;}
+  .product-detail-grid,.solution-block,.faq-grid{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+  .tutorials-grid,.bundles-grid,.reviews-grid{grid-template-columns:1fr;}
+  .infographic,.wild-grid,.ugc-grid,.sustainability-grid{grid-template-columns:1fr 1fr;}
+  .hero-values{display:none;}
+  nav{top:36px;}
+  .page-nav{top:104px;}
+  section{padding:80px 5%;}
+}
+@media(max-width:600px){
+  .infographic,.ugc-grid,.sustainability-grid{grid-template-columns:1fr;}
+  .wild-grid{grid-template-columns:1fr 1fr;}
+  .footer-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- ADD TO BAG MODAL -->
+<div class="modal-overlay" id="bagModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <h3 id="modal-title">Ivory Silk Classic</h3>
+    <p id="modal-desc">Select a size, then add to your bag.</p>
+    <div class="size-btns" id="modal-sizes">
+      <button class="size-btn active" onclick="selectSize(this)">Classic</button>
+      <button class="size-btn" onclick="selectSize(this)">Skinny</button>
+      <button class="size-btn" onclick="selectSize(this)">Oversized</button>
+    </div>
+    <button class="btn btn-primary" style="width:100%;display:block;" onclick="confirmAdd()">Add to Bag →</button>
+  </div>
+</div>
+
+<!-- PROMO BAR -->
+<div class="promo-bar">✦ Free shipping on all bundles — <span>Use code LUXE10 for 10% off your first order</span> ✦</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#home" class="logo">Luxe<span class="accent">Lock</span></a>
+    <ul class="nav-links">
+      <li><a href="#shop">Shop</a></li>
+      <li><a href="#hairhealth">Hair Health</a></li>
+      <li><a href="#style">How-To</a></li>
+      <li><a href="#bundles">Bundles</a></li>
+      <li><a href="#reviews">Community</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#shop" class="btn nav-cta">Shop Now</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- PAGE TABS -->
+<div class="page-nav">
+  <a href="#home" class="page-tab active">Home</a>
+  <a href="#shop" class="page-tab">Shop</a>
+  <a href="#product" class="page-tab">Product Detail</a>
+  <a href="#hairhealth" class="page-tab">Hair Science</a>
+  <a href="#style" class="page-tab">How-To</a>
+  <a href="#bundles" class="page-tab">Bundles</a>
+  <a href="#reviews" class="page-tab">Reviews</a>
+  <a href="#faq" class="page-tab">FAQ & Care</a>
+</div>
+
+<!-- ═══════════ HOME ═══════════ -->
+<section id="home">
+  <div class="hero-orb1"></div>
+  <div class="hero-orb2"></div>
+  <div class="hero-dots"></div>
+  <div class="hero-content fade-up">
+    <div class="hero-eyebrow">Est. 2024 · Premium Hair Accessories</div>
+    <h1 class="fade-up fade-up-d1">Luxury <em>Protection</em><br>for Your Hair.</h1>
+    <p class="hero-problem fade-up fade-up-d2">"Traditional elastics cause breakage. It's time for an upgrade."</p>
+    <p class="hero-sub fade-up fade-up-d3">Crafted from Grade 6A Mulberry silk and high-density vegan satin, LuxeLock accessories protect every strand — overnight, at the gym, and everywhere in between.</p>
+    <div class="btn-group fade-up fade-up-d4">
+      <a href="#shop" class="btn btn-primary">Shop the Collection</a>
+      <a href="#hairhealth" class="btn btn-outline">Learn the Science</a>
+    </div>
+  </div>
+  <div class="hero-values">
+    <div class="hero-val">
+      <div class="val-icon">🧵</div>
+      <div class="val-title">Grade 6A Silk</div>
+      <div class="val-sub">World's Finest</div>
+    </div>
+    <div class="hero-val">
+      <div class="val-icon">💆‍♀️</div>
+      <div class="val-title">Zero Breakage</div>
+      <div class="val-sub">Clinically Tested</div>
+    </div>
+    <div class="hero-val">
+      <div class="val-icon">🌙</div>
+      <div class="val-title">Sleep Safe</div>
+      <div class="val-sub">All-Night Wear</div>
+    </div>
+    <div class="hero-val">
+      <div class="val-icon">🌿</div>
+      <div class="val-title">Eco Packaging</div>
+      <div class="val-sub">Zero Plastic</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ SHOP ═══════════ -->
+<section id="shop">
+  <span class="section-label">The Collection</span>
+  <h2 style="margin-bottom:0.5rem;">Shop LuxeLock</h2>
+  <p style="color:var(--mid);max-width:480px;margin-bottom:3rem;font-size:0.9rem;line-height:1.75;">Silk and satin scrunchies designed to protect, preserve, and elevate — every single day.</p>
+
+  <div class="filter-bar">
+    <div class="filter-group">
+      <label>Material</label>
+      <select id="filter-material" onchange="filterProducts()">
+        <option value="all">All Materials</option>
+        <option value="silk">Mulberry Silk</option>
+        <option value="satin">Vegan Satin</option>
+      </select>
+    </div>
+    <div class="filter-group">
+      <label>Size</label>
+      <select id="filter-size" onchange="filterProducts()">
+        <option value="all">All Sizes</option>
+        <option value="classic">Classic</option>
+        <option value="oversized">Oversized</option>
+        <option value="skinny">Skinny</option>
+        <option value="sport">Sport</option>
+      </select>
+    </div>
+    <div class="filter-group">
+      <label>Sort By</label>
+      <select id="filter-sort" onchange="filterProducts()">
+        <option value="default">Featured</option>
+        <option value="price-asc">Price: Low to High</option>
+        <option value="price-desc">Price: High to Low</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="product-grid" id="product-grid">
+    <div class="product-card" data-material="silk" data-size="classic" data-price="18">
+      <div class="product-img">
+        <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=600&q=80" alt="Ivory Silk Classic">
+        <span class="product-badge">Bestseller</span>
+      </div>
+      <div class="product-info">
+        <div class="product-name">Ivory Silk Classic</div>
+        <div class="product-mat">100% Mulberry Silk · Classic</div>
+        <div class="product-footer">
+          <span class="price">$18.00</span>
+          <button class="quick-add" onclick="openModal('Ivory Silk Classic','100% Mulberry Silk · Classic')">Quick Add</button>
+        </div>
+      </div>
+    </div>
+    <div class="product-card" data-material="silk" data-size="skinny" data-price="14">
+      <div class="product-img">
+        <img src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?w=600&q=80" alt="Blush Silk Skinny">
+      </div>
+      <div class="product-info">
+        <div class="product-name">Blush Silk Skinny</div>
+        <div class="product-mat">100% Mulberry Silk · Skinny</div>
+        <div class="product-footer">
+          <span class="price">$14.00</span>
+          <button class="quick-add" onclick="openModal('Blush Silk Skinny','100% Mulberry Silk · Skinny')">Quick Add</button>
+        </div>
+      </div>
+    </div>
+    <div class="product-card" data-material="satin" data-size="classic" data-price="15">
+      <div class="product-img">
+        <img src="https://images.unsplash.com/photo-1571781926291-c477ebfd024b?w=600&q=80" alt="Pearl Satin Classic">
+      </div>
+      <div class="product-info">
+        <div class="product-name">Pearl Satin Classic</div>
+        <div class="product-mat">High-Density Vegan Satin · Classic</div>
+        <div class="product-footer">
+          <span class="price">$15.00</span>
+          <button class="quick-add" onclick="openModal('Pearl Satin Classic','High-Density Vegan Satin · Classic')">Quick Add</button>
+        </div>
+      </div>
+    </div>
+    <div class="product-card" data-material="silk" data-size="oversized" data-price="22">
+      <div class="product-img">
+        <img src="https://images.unsplash.com/photo-1519748771451-a94c596fad67?w=600&q=80" alt="Champagne Silk Oversized">
+        <span class="product-badge">Limited</span>
+      </div>
+      <div class="product-info">
+        <div class="product-name">Champagne Silk Oversized</div>
+        <div class="product-mat">100% Mulberry Silk · Oversized</div>
+        <div class="product-footer">
+          <span class="price">$22.00</span>
+          <button class="quick-add" onclick="openModal('Champagne Silk Oversized','100% Mulberry Silk · Oversized')">Quick Add</button>
+        </div>
+      </div>
+    </div>
+    <div class="product-card" data-material="satin" data-size="sport" data-price="15">
+      <div class="product-img">
+        <img src="https://images.unsplash.com/photo-1522337660859-02fbefca4702?w=600&q=80" alt="Onyx Satin Sport">
+      </div>
+      <div class="product-info">
+        <div class="product-name">Onyx Satin Sport</div>
+        <div class="product-mat">High-Density Vegan Satin · Sport</div>
+        <div class="product-footer">
+          <span class="price">$15.00</span>
+          <button class="quick-add" onclick="openModal('Onyx Satin Sport','High-Density Vegan Satin · Sport')">Quick Add</button>
+        </div>
+      </div>
+    </div>
+    <div class="product-card" data-material="silk" data-size="classic" data-price="20">
+      <div class="product-img">
+        <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=600&q=80" alt="Rose Silk Classic">
+        <span class="product-badge">New</span>
+      </div>
+      <div class="product-info">
+        <div class="product-name">Rose Silk Classic</div>
+        <div class="product-mat">100% Mulberry Silk · Classic</div>
+        <div class="product-footer">
+          <span class="price">$20.00</span>
+          <button class="quick-add" onclick="openModal('Rose Silk Classic','100% Mulberry Silk · Classic')">Quick Add</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ PRODUCT DETAIL ═══════════ -->
+<section id="product">
+  <span class="section-label">Product Detail</span>
+  <h2 style="margin-bottom:3rem;">The Ivory Silk Classic</h2>
+  <div class="product-detail-grid">
+    <div>
+      <div class="gallery-main">
+        <img id="main-gallery-img" src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=800&q=80" alt="Ivory Silk Classic">
+      </div>
+      <div class="gallery-thumbs">
+        <div class="thumb active" onclick="switchThumb(this,'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=800&q=80')"><img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=200&q=80" alt=""></div>
+        <div class="thumb" onclick="switchThumb(this,'https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=800&q=80')"><img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=200&q=80" alt=""></div>
+        <div class="thumb" onclick="switchThumb(this,'https://images.unsplash.com/photo-1580618672591-eb180b1a973f?w=800&q=80')"><img src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?w=200&q=80" alt=""></div>
+        <div class="thumb" onclick="switchThumb(this,'https://images.unsplash.com/photo-1571781926291-c477ebfd024b?w=800&q=80')"><img src="https://images.unsplash.com/photo-1571781926291-c477ebfd024b?w=200&q=80" alt=""></div>
+      </div>
+    </div>
+    <div class="product-detail-info">
+      <span class="section-label">100% Mulberry Silk · Classic Size</span>
+      <h2>Ivory Silk<br>Classic Scrunchie</h2>
+      <div class="detail-price">$18.00</div>
+      <p style="font-size:0.88rem;line-height:1.85;color:var(--mid);margin-bottom:1.5rem;">The cornerstone of the LuxeLock collection. Spun from Grade 6A Mulberry silk — the world's finest — this classic-size scrunchie holds your hair with a whisper-soft grip that leaves no trace of a crease.</p>
+
+      <div class="why-it-works">
+        <h4>Why It Works</h4>
+        <p>Mulberry silk's naturally smooth protein fiber structure means it glides along the hair cuticle instead of snagging it. Unlike cotton or rubber elastics which create friction hot spots leading to split ends and breakage, silk maintains consistent low friction across the entire hair strand, preserving moisture, shine, and structural integrity with every use.</p>
+      </div>
+
+      <div class="material-specs">
+        <h4>Material Specifications</h4>
+        <div class="spec-row"><span class="spec-key">Grade</span><span>6A Mulberry Silk</span></div>
+        <div class="spec-row"><span class="spec-key">Momme Weight</span><span>22mm (Premium)</span></div>
+        <div class="spec-row"><span class="spec-key">Size</span><span>Classic — 3.5cm diameter</span></div>
+        <div class="spec-row"><span class="spec-key">Elastic Core</span><span>Medical-grade soft latex</span></div>
+        <div class="spec-row"><span class="spec-key">Care</span><span>Hand wash cold, air dry</span></div>
+      </div>
+
+      <button class="btn btn-primary" style="width:100%;display:block;margin-bottom:1rem;" onclick="openModal('Ivory Silk Classic','100% Mulberry Silk · Classic')">Add to Bag — $18.00</button>
+
+      <div class="bundle-upsell">
+        <h4>Complete the Look</h4>
+        <p>Pair with our matching Mulberry Silk Pillowcase for a full-circle hair protection routine — sleep, wake, repeat.</p>
+        <a href="#bundles" class="btn btn-outline" style="font-size:0.75rem;padding:0.6rem 1.2rem;">View Bedtime Bliss Bundle →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ HAIR HEALTH ═══════════ -->
+<section id="hairhealth">
+  <span class="section-label">The Science</span>
+  <h2>The Science of<br>Hair Damage</h2>
+  <p style="color:rgba(255,255,255,0.58);max-width:500px;margin:1rem 0 0;font-size:0.9rem;line-height:1.75;">Understanding why your current hair tie is holding you back.</p>
+
+  <div class="infographic">
+    <div class="infographic-card">
+      <div class="icon-lg">🔗</div>
+      <h4>Pull & Snap</h4>
+      <p>Standard rubber elastics grip individual strands and create tension points. Over time, this micro-tearing weakens the hair shaft from root to tip.</p>
+    </div>
+    <div class="infographic-card">
+      <div class="icon-lg">⚡</div>
+      <h4>Friction Damage</h4>
+      <p>Cotton and synthetic fabrics create high-friction contact with the hair cuticle, stripping the outer layer and leaving strands dull, frizzy, and prone to breakage.</p>
+    </div>
+    <div class="infographic-card">
+      <div class="icon-lg">💧</div>
+      <h4>Moisture Loss</h4>
+      <p>Absorbent materials draw out natural oils and applied conditioners from your hair, leaving it dehydrated and brittle — especially damaging overnight.</p>
+    </div>
+  </div>
+
+  <h3 style="color:var(--lavender);font-size:1.4rem;margin-bottom:1.5rem;">Standard vs. LuxeLock</h3>
+  <table class="comparison-table">
+    <thead>
+      <tr>
+        <th>Feature</th>
+        <th>Standard Elastic / Cotton</th>
+        <th>LuxeLock Silk / Satin</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Friction Level</td><td class="bad">High — damages cuticle</td><td class="good">Ultra-low — silk-smooth glide</td></tr>
+      <tr><td>Hair Breakage</td><td class="bad">Frequent snapping & snagging</td><td class="good">Clinically reduced friction breaks</td></tr>
+      <tr><td>Crease / Dent</td><td class="bad">Visible ponytail dent</td><td class="good">Zero crease, zero memory</td></tr>
+      <tr><td>Moisture Retention</td><td class="bad">Absorbs and strips moisture</td><td class="good">Non-absorbent, preserves oils</td></tr>
+      <tr><td>Sleep Safety</td><td class="bad">Causes tangling & breakage</td><td class="good">Safe for all-night wear</td></tr>
+      <tr><td>All Hair Types</td><td class="bad">Damages fine & textured hair</td><td class="good">Gentle on every hair type</td></tr>
+    </tbody>
+  </table>
+
+  <div class="solution-block">
+    <div class="solution-text">
+      <h3 style="color:var(--lavender);margin-bottom:1.2rem;">The LuxeLock Solution</h3>
+      <p>Our silk and satin scrunchies work with your hair's natural structure. The ultra-smooth protein surface of Mulberry silk mirrors the hair cuticle, creating near-zero friction during hold and release.</p>
+      <p>The result: maintained moisture, preserved shine, eliminated crease — and hair that looks and feels healthier with every use. This isn't just an accessory. It's a daily treatment.</p>
+      <a href="#shop" class="btn btn-primary" style="margin-top:1rem;">Make the Switch</a>
+    </div>
+    <div class="solution-visual">
+      <div class="big-stat">73%</div>
+      <div class="big-label">of users reported less breakage<br>within 2 weeks of switching</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ STYLE ═══════════ -->
+<section id="style">
+  <span class="section-label">How-To Guide</span>
+  <h2>Style & Usage</h2>
+  <p style="color:var(--mid);max-width:480px;margin:1rem 0;font-size:0.9rem;line-height:1.75;">Watch, learn, and style — three techniques for three moments in your day.</p>
+
+  <div class="tutorials-grid">
+    <div class="tutorial-card" onclick="showToast('Opening tutorial: The Effortless Bun')">
+      <div class="tutorial-vid">
+        <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=600&q=80" alt="Effortless Bun">
+        <div class="play-btn"><div class="play-icon">▶</div></div>
+      </div>
+      <div class="tutorial-info">
+        <h4>The Effortless Bun</h4>
+        <p>Using an Oversized Silk Scrunchie — 1 min tutorial</p>
+      </div>
+    </div>
+    <div class="tutorial-card" onclick="showToast('Opening tutorial: The Damage-Free Pony')">
+      <div class="tutorial-vid">
+        <img src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?w=600&q=80" alt="Damage-Free Pony">
+        <div class="play-btn"><div class="play-icon">▶</div></div>
+      </div>
+      <div class="tutorial-info">
+        <h4>The Damage-Free Pony</h4>
+        <p>Using a Silk Skinny — 45 sec tutorial</p>
+      </div>
+    </div>
+    <div class="tutorial-card" onclick="showToast('Opening tutorial: The Sleep Routine')">
+      <div class="tutorial-vid">
+        <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=600&q=80" alt="Sleep Routine">
+        <div class="play-btn"><div class="play-icon">▶</div></div>
+      </div>
+      <div class="tutorial-info">
+        <h4>The Sleep Routine</h4>
+        <p>Overnight silk protection — 2 min guide</p>
+      </div>
+    </div>
+  </div>
+
+  <h3 style="margin:3rem 0 0.5rem;font-size:1.3rem;">In the Wild</h3>
+  <p style="color:var(--mid);font-size:0.85rem;margin-bottom:1rem;">LuxeLock for every moment of your day.</p>
+  <div class="wild-grid">
+    <div class="wild-card">
+      <img src="https://images.unsplash.com/photo-1571781926291-c477ebfd024b?w=400&q=80" alt="Office">
+      <div class="wild-overlay">The Office</div>
+    </div>
+    <div class="wild-card">
+      <img src="https://images.unsplash.com/photo-1519748771451-a94c596fad67?w=400&q=80" alt="Gym">
+      <div class="wild-overlay">The Gym</div>
+    </div>
+    <div class="wild-card">
+      <img src="https://images.unsplash.com/photo-1522337660859-02fbefca4702?w=400&q=80" alt="Bedroom">
+      <div class="wild-overlay">The Bedroom</div>
+    </div>
+    <div class="wild-card">
+      <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=400&q=80" alt="Brunch">
+      <div class="wild-overlay">Weekend Brunch</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ BUNDLES ═══════════ -->
+<section id="bundles">
+  <span class="section-label">Bundle & Save</span>
+  <h2>Curated Sets</h2>
+  <p style="color:var(--mid);max-width:480px;margin:1rem 0;font-size:0.9rem;line-height:1.75;">Save up to 30% when you bundle. Every set is thoughtfully curated for a specific moment in your routine.</p>
+
+  <div class="bundles-grid">
+    <div class="bundle-card">
+      <div class="bundle-label">Starter</div>
+      <h3>The Starter Kit</h3>
+      <p style="font-size:0.82rem;color:var(--mid);margin-bottom:0.5rem;">Everything you need to begin your silk journey.</p>
+      <ul class="bundle-items">
+        <li>1× Classic Silk Scrunchie</li>
+        <li>1× Satin Classic Scrunchie</li>
+        <li>1× Silk Skinny Scrunchie</li>
+      </ul>
+      <div class="bundle-pricing">
+        <span class="bundle-price-new">$42</span>
+        <span class="bundle-price-old">$50</span>
+        <span class="bundle-save">Save 16%</span>
+      </div>
+      <button class="btn btn-primary" style="width:100%;display:block;" onclick="openModal('The Starter Kit','3-piece starter bundle')">Add Bundle to Bag</button>
+    </div>
+
+    <div class="bundle-card featured">
+      <div class="bundle-label">Most Popular</div>
+      <h3>Bedtime Bliss</h3>
+      <p style="font-size:0.82rem;margin-bottom:0.5rem;">The complete overnight hair protection ritual.</p>
+      <ul class="bundle-items">
+        <li>1× Mulberry Silk Pillowcase</li>
+        <li>1× Oversized Silk Scrunchie</li>
+        <li>LuxeLock gift pouch</li>
+      </ul>
+      <div class="bundle-pricing">
+        <span class="bundle-price-new">$68</span>
+        <span class="bundle-price-old" style="color:rgba(255,255,255,0.4);">$88</span>
+        <span class="bundle-save">Save 23%</span>
+      </div>
+      <button class="btn btn-primary" style="width:100%;display:block;background:var(--lavender);color:var(--text);" onclick="openModal('Bedtime Bliss Bundle','Pillowcase + Oversized Silk + gift pouch')">Add Bundle to Bag</button>
+    </div>
+
+    <div class="bundle-card">
+      <div class="bundle-label">Active</div>
+      <h3>Gym Goddess</h3>
+      <p style="font-size:0.82rem;color:var(--mid);margin-bottom:0.5rem;">Performance meets luxury for your workout routine.</p>
+      <ul class="bundle-items">
+        <li>2× Satin Sport Scrunchie</li>
+        <li>1× Satin Classic Scrunchie</li>
+        <li>1× LuxeLock Microfiber Towel</li>
+      </ul>
+      <div class="bundle-pricing">
+        <span class="bundle-price-new">$52</span>
+        <span class="bundle-price-old">$72</span>
+        <span class="bundle-save">Save 28%</span>
+      </div>
+      <button class="btn btn-primary" style="width:100%;display:block;" onclick="openModal('Gym Goddess Bundle','4-piece active bundle')">Add Bundle to Bag</button>
+    </div>
+  </div>
+
+  <div class="bundle-value-bar">
+    <div>
+      <div class="val-text">The Value of Bundling</div>
+      <p>Individual items average $17 each. Our bundles bring that down to $12–13 per piece — with complementary products curated to work together.</p>
+    </div>
+    <button class="btn btn-outline" style="border-color:rgba(255,255,255,0.35);color:#fff;" onclick="showToast('Bundle builder coming soon!')">Build Your Own Bundle →</button>
+  </div>
+</section>
+
+<!-- ═══════════ REVIEWS ═══════════ -->
+<section id="reviews">
+  <span class="section-label">Community</span>
+  <h2>Real Hair. Real Results.</h2>
+  <p style="color:var(--mid);max-width:480px;margin:1rem 0 3rem;font-size:0.9rem;line-height:1.75;">Over 4,800 five-star reviews from people who made the switch.</p>
+
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"I finally don't have broken hairs on my pillow anymore! I switched to the Bedtime Bliss bundle three weeks ago and the difference is genuinely shocking."</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar"><img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=100&q=80" alt="Amara K."></div>
+        <div>
+          <div class="reviewer-name">Amara K.</div>
+          <div class="reviewer-tag">Natural Hair · 3C Curls</div>
+          <div class="verified">✓ Verified Purchase</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"The Ivory Silk Classic is the most beautiful scrunchie I've ever owned. Zero dent in my blowout all day. Worth every penny, and then some."</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar"><img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&q=80" alt="Sophie R."></div>
+        <div>
+          <div class="reviewer-name">Sophie R.</div>
+          <div class="reviewer-tag">Fine Hair · Colour-Treated</div>
+          <div class="verified">✓ Verified Purchase</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"Bought the Gym Goddess set and honestly forgot how bad my old hair ties were. These don't slip, don't snag, and my hair looks better even after a sweaty workout."</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&q=80" alt="Maya T."></div>
+        <div>
+          <div class="reviewer-name">Maya T.</div>
+          <div class="reviewer-tag">Thick Hair · Active Lifestyle</div>
+          <div class="verified">✓ Verified Purchase</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h3 style="font-size:1.15rem;margin-bottom:0.8rem;color:var(--text);">#LuxeLockCommunity</h3>
+  <div class="ugc-grid">
+    <div class="ugc-item"><img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=300&q=80" alt=""></div>
+    <div class="ugc-item"><img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=300&q=80" alt=""></div>
+    <div class="ugc-item"><img src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?w=300&q=80" alt=""></div>
+    <div class="ugc-item"><img src="https://images.unsplash.com/photo-1571781926291-c477ebfd024b?w=300&q=80" alt=""></div>
+    <div class="ugc-item"><img src="https://images.unsplash.com/photo-1519748771451-a94c596fad67?w=300&q=80" alt=""></div>
+  </div>
+
+  <div class="journey-block">
+    <div class="journey-avatar"><img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=200&q=80" alt="Priya M."></div>
+    <div>
+      <span class="section-label">Hair Journey Story</span>
+      <p class="journey-quote">"Two years ago, my hair was thinning at the temples from years of tight elastics pulling on my edges. I tried everything — oils, treatments, serums. Nothing worked as well as simply switching to LuxeLock. Six months later, I have baby hairs growing back and my ponytail is thicker than it's been in years."</p>
+      <div class="journey-author">— Priya M., LuxeLock customer since 2023 · <span style="color:var(--violet);">4C Natural Hair</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ FAQ ═══════════ -->
+<section id="faq">
+  <span class="section-label">Care & Trust</span>
+  <h2>FAQ, Care & Sustainability</h2>
+
+  <div class="faq-grid" style="margin-top:3rem;">
+    <div>
+      <h3 style="font-size:1.2rem;margin-bottom:1.5rem;color:var(--text);">Frequently Asked</h3>
+
+      <div class="faq-item open">
+        <div class="faq-q">How do I wash my silk scrunchie?<span class="faq-toggle">−</span></div>
+        <div class="faq-a">Hand-wash in cool water with a gentle, pH-neutral detergent (like Woolite or a silk-specific wash). Never wring or twist — gently press out water and lay flat to dry on a clean towel away from direct sunlight. Do not tumble dry or iron.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">How long will my scrunchie last?<span class="faq-toggle">+</span></div>
+        <div class="faq-a">With proper care, LuxeLock silk scrunchies last 12–18 months of regular use. The elastic core is designed for longevity and the silk maintains its luster wash after wash.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">What's the difference between silk and satin?<span class="faq-toggle">+</span></div>
+        <div class="faq-a">Silk is a natural protein fiber — luxurious, breathable, and ideal for daily and sleep use. Satin is a weave structure, typically synthetic — more affordable, still low-friction, and excellent for workouts and everyday wear.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Do you ship internationally?<span class="faq-toggle">+</span></div>
+        <div class="faq-a">Yes. We ship to over 40 countries worldwide. Standard international shipping takes 7–14 business days. Express options are available at checkout. Free shipping applies to all bundle orders, globally.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">What is your return policy?<span class="faq-toggle">+</span></div>
+        <div class="faq-a">We offer free returns within 30 days of delivery for all unused items in original condition. Simply email hello@luxelock.com with your order number and we'll arrange a prepaid return label.</div>
+      </div>
+    </div>
+
+    <div>
+      <h3 style="font-size:1.2rem;margin-bottom:1.5rem;color:var(--text);">Shipping & Returns</h3>
+      <div class="shipping-box">
+        <h4>Shipping Times</h4>
+        <div class="spec-row"><span class="spec-key">Standard (US)</span><span>3–5 business days</span></div>
+        <div class="spec-row"><span class="spec-key">Express (US)</span><span>1–2 business days</span></div>
+        <div class="spec-row"><span class="spec-key">International</span><span>7–14 business days</span></div>
+        <div class="spec-row"><span class="spec-key">Free Shipping</span><span>All bundle orders</span></div>
+      </div>
+
+      <div class="contact-form">
+        <h3>Get in Touch</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" placeholder="Your name" id="contact-name">
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" placeholder="you@email.com" id="contact-email">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Topic</label>
+          <select id="contact-topic">
+            <option>Order Inquiry</option>
+            <option>Personal Styling Advice</option>
+            <option>Returns & Exchanges</option>
+            <option>Partnership</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea placeholder="How can we help?" id="contact-msg"></textarea>
+        </div>
+        <button class="btn btn-primary" style="width:100%;display:block;" onclick="submitContact()">Send Message</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="sustainability-block">
+    <span class="section-label" style="color:var(--lavender);">Our Commitment</span>
+    <h3 style="color:#fff;font-size:1.7rem;margin-bottom:0.5rem;">Luxury Without Compromise</h3>
+    <p style="color:rgba(255,255,255,0.58);font-size:0.88rem;max-width:500px;">Beautiful products shouldn't come at the planet's expense. Here's how we do better.</p>
+    <div class="sustainability-grid">
+      <div class="sus-item">
+        <div class="sus-icon">🌿</div>
+        <div class="sus-title">Plastic-Free Packaging</div>
+        <div class="sus-text">Every order ships in recycled kraft boxes with compostable tissue — zero plastic, ever.</div>
+      </div>
+      <div class="sus-item">
+        <div class="sus-icon">🌍</div>
+        <div class="sus-title">Ethical Sourcing</div>
+        <div class="sus-text">Our Mulberry silk is sourced from OEKO-TEX certified farms committed to fair labor and responsible practices.</div>
+      </div>
+      <div class="sus-item">
+        <div class="sus-icon">♻️</div>
+        <div class="sus-title">Give Back Programme</div>
+        <div class="sus-text">1% of every purchase funds women-led textile cooperatives in Southeast Asia through our artisan partnership.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ FOOTER ═══════════ -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#home" class="logo">Luxe<span class="accent">Lock</span></a>
+      <p>Luxury hair accessories crafted to protect, preserve, and elevate. Because your hair deserves better.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Shop</h5>
+      <ul>
+        <li><a href="#shop">Silk Collection</a></li>
+        <li><a href="#shop">Satin Collection</a></li>
+        <li><a href="#bundles">Bundles</a></li>
+        <li><a href="#shop">New Arrivals</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Learn</h5>
+      <ul>
+        <li><a href="#hairhealth">Hair Health</a></li>
+        <li><a href="#style">How-To Guides</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Company</h5>
+      <ul>
+        <li><a href="#faq" onclick="showToast('Our Story — coming soon!')">Our Story</a></li>
+        <li><a href="#faq">Sustainability</a></li>
+        <li><a href="#faq" onclick="showToast('Press kit coming soon!')">Press</a></li>
+        <li><a href="#faq">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2024 LuxeLock. All rights reserved.</span>
+    <span><a href="#">Privacy Policy</a> · <a href="#">Terms of Service</a> · <a href="#">Accessibility</a></span>
+  </div>
+</footer>
+
+<script>
+/* ── TOAST ── */
+function showToast(msg, duration=2500) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), duration);
+}
+
+/* ── MODAL ── */
+let _selectedSize = 'Classic';
+let _modalProduct = '';
+function openModal(name, desc) {
+  _modalProduct = name;
+  document.getElementById('modal-title').textContent = name;
+  document.getElementById('modal-desc').textContent = desc;
+  document.getElementById('bagModal').classList.add('open');
+}
+function closeModal() {
+  document.getElementById('bagModal').classList.remove('open');
+}
+function selectSize(el) {
+  document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  _selectedSize = el.textContent;
+}
+function confirmAdd() {
+  closeModal();
+  showToast(`✓ ${_modalProduct} (${_selectedSize}) added to bag`, 3000);
+}
+document.getElementById('bagModal').addEventListener('click', e => {
+  if (e.target === document.getElementById('bagModal')) closeModal();
+});
+
+/* ── GALLERY THUMBS ── */
+function switchThumb(el, src) {
+  document.querySelectorAll('.thumb').forEach(t => {
+    t.classList.remove('active');
+    t.style.opacity = '0.55';
+  });
+  el.classList.add('active');
+  el.style.opacity = '1';
+  const main = document.getElementById('main-gallery-img');
+  main.style.opacity = '0';
+  main.style.transition = 'opacity 0.25s';
+  setTimeout(() => {
+    main.src = src;
+    main.style.opacity = '1';
+  }, 200);
+}
+
+/* ── FAQ ACCORDION ── */
+document.querySelectorAll('.faq-q').forEach(q => {
+  q.addEventListener('click', () => {
+    const item = q.parentElement;
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => {
+      i.classList.remove('open');
+      const toggle = i.querySelector('.faq-toggle');
+      if (toggle) toggle.textContent = '+';
+    });
+    if (!isOpen) {
+      item.classList.add('open');
+      const toggle = item.querySelector('.faq-toggle');
+      if (toggle) toggle.textContent = '−';
+    }
+  });
+});
+
+/* ── ACTIVE NAV ON SCROLL ── */
+const sections = document.querySelectorAll('section[id]');
+window.addEventListener('scroll', () => {
+  const scrollY = window.scrollY;
+  sections.forEach(s => {
+    if (scrollY >= s.offsetTop - 160) {
+      document.querySelectorAll('.page-tab').forEach(t => t.classList.remove('active'));
+      const t = document.querySelector(`.page-tab[href="#${s.id}"]`);
+      if (t) t.classList.add('active');
+    }
+  });
+}, { passive: true });
+
+/* ── FILTER PRODUCTS ── */
+function filterProducts() {
+  const mat = document.getElementById('filter-material').value;
+  const size = document.getElementById('filter-size').value;
+  const sort = document.getElementById('filter-sort').value;
+  const grid = document.getElementById('product-grid');
+  let cards = Array.from(grid.querySelectorAll('.product-card'));
+
+  cards.forEach(c => {
+    const mMatch = mat === 'all' || c.dataset.material === mat;
+    const sMatch = size === 'all' || c.dataset.size === size;
+    c.style.display = (mMatch && sMatch) ? '' : 'none';
+  });
+
+  const visible = cards.filter(c => c.style.display !== 'none');
+  if (sort === 'price-asc') {
+    visible.sort((a,b) => +a.dataset.price - +b.dataset.price);
+  } else if (sort === 'price-desc') {
+    visible.sort((a,b) => +b.dataset.price - +a.dataset.price);
+  }
+  visible.forEach(c => grid.appendChild(c));
+}
+
+/* ── CONTACT FORM ── */
+function submitContact() {
+  const name = document.getElementById('contact-name').value.trim();
+  const email = document.getElementById('contact-email').value.trim();
+  const msg = document.getElementById('contact-msg').value.trim();
+  if (!name || !email || !msg) {
+    showToast('Please fill in all fields 💜');
+    return;
+  }
+  showToast(`Message sent! We'll reply within 24 hours, ${name} ✉️`, 3500);
+  document.getElementById('contact-name').value = '';
+  document.getElementById('contact-email').value = '';
+  document.getElementById('contact-msg').value = '';
+}
+
+/* ── SCROLL REVEAL ── */
+const revealObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.style.opacity = '1';
+      e.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('.product-card,.review-card,.bundle-card,.infographic-card,.tutorial-card').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(24px)';
+  el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+  revealObs.observe(el);
+});
+</script>
+</body>
+</html>
